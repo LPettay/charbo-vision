@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gaze chat</title>
+  <link rel="stylesheet" href="/static/gaze/chat.css">
+</head>
+<body>
+  <div id="up" class="zone"><span class="arrow">▲</span></div>
+  <button id="gear" title="Settings">⚙</button>
+  <form id="settings" autocomplete="off">
+    <label for="set-channel">Twitch channel</label>
+    <div class="line">
+      <input id="set-channel" type="text" spellcheck="false" maxlength="60" placeholder="channel name">
+      <button type="submit">Watch</button>
+    </div>
+    <div id="set-note">Now watching: <b id="set-now">…</b>. Type <b>demo</b> for a made-up fast chat.</div>
+  </form>
+
+  <div id="list"><div id="rows"></div></div>
+
+  <div id="down" class="zone">
+    <span id="state">LIVE</span>
+    <span class="arrow">▼</span>
+    <span id="source">starting…</span>
+  </div>
+
+  <div id="dot"></div>
+  <div id="tune"><div id="tune-spot"></div><div id="tune-note"></div></div>
+  <div id="help">
+    Look at a message, then press your button (or Space) — or rest your eyes on its ➤ for 2 seconds. Look at ▲ ▼ to scroll.
+    <b>C</b> tune to your eyes · <b>[ ]</b> row size · <b>G</b> gaze dot · <b>M</b> mouse as eyes · <b>F</b> full screen · <b>Alt+arrows</b> nudge · <b>H</b> hide this
+  </div>
+
+  <script src="/static/gaze/chat.js"></script>
+</body>
+</html>

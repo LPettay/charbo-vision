@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080">
+  <title>Gaze chat overlay</title>
+  <link rel="stylesheet" href="/static/gaze/overlay.css">
+</head>
+<body>
+  <!-- A little character pops up and says the picked message. -->
+  <div id="stage" class="hidden">
+    <div id="buddy">
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="mouth"></div>
+    </div>
+    <div id="bubble">
+      <div id="who"></div>
+      <div id="said"></div>
+    </div>
+  </div>
+  <script src="/static/gaze/overlay.js"></script>
+</body>
+</html>

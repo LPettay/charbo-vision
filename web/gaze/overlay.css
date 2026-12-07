@@ -1,0 +1,89 @@
+/* Gaze chat overlay — OBS browser source, transparent, 1920x1080. */
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font: 34px/44px system-ui, "Segoe UI", sans-serif;
+}
+
+#stage {
+  --tint: #7c5cff;
+  position: absolute;
+  left: 60px;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 26px;
+  max-width: 1500px;
+  transform: translateY(0);
+  transition: transform 420ms cubic-bezier(0.2, 1.4, 0.4, 1), opacity 300ms;
+}
+#stage.right { left: auto; right: 60px; flex-direction: row-reverse; }
+#stage.hidden { transform: translateY(115%); opacity: 0; transition: transform 380ms ease-in, opacity 380ms; }
+
+/* The character: a round fellow in the chatter's name colour. */
+#buddy {
+  position: relative;
+  flex: 0 0 170px;
+  width: 170px;
+  height: 150px;
+  border-radius: 85px 85px 0 0;
+  background: var(--tint);
+  box-shadow: inset 0 -26px 0 rgba(0, 0, 0, 0.18), 0 0 0 6px #14151c;
+  animation: bob 1.6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+#buddy .eye {
+  position: absolute;
+  top: 46px;
+  width: 30px;
+  height: 38px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 -12px 0 #14151c;
+  animation: blink 4s infinite;
+}
+#buddy .eye.left { left: 40px; }
+#buddy .eye.right { right: 40px; }
+#buddy .mouth {
+  position: absolute;
+  left: 50%;
+  top: 98px;
+  width: 34px;
+  height: 16px;
+  margin-left: -17px;
+  border-radius: 0 0 34px 34px;
+  background: #14151c;
+  animation: talk 380ms ease-in-out infinite alternate;
+}
+
+@keyframes bob { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, 0.96); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes talk { from { height: 6px; } to { height: 20px; } }
+
+#bubble {
+  position: relative;
+  margin-bottom: 70px;
+  padding: 22px 30px 26px;
+  border-radius: 26px;
+  background: #14151c;
+  border: 4px solid var(--tint);
+  color: #f2f3f8;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  overflow-wrap: anywhere;
+}
+#bubble::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  bottom: 26px;
+  border: 12px solid transparent;
+  border-right-color: var(--tint);
+}
+#stage.right #bubble::before { left: auto; right: -22px; border-right-color: transparent; border-left-color: var(--tint); }
+
+#who { font-size: 26px; line-height: 32px; font-weight: 800; color: var(--tint); margin-bottom: 4px; }
+#said img { height: 44px; vertical-align: -10px; margin: 0 3px; }
